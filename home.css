@@ -126,4 +126,3 @@ td a{border-bottom:1px solid #c9b9b0}
 @media(max-width:760px){.slide .wrap{grid-template-columns:1fr;gap:22px}}
 @media(prefers-reduced-motion:reduce){.slide{transition:none}}
 .ai-story .slider-ctrl.wrap{display:flex!important;grid-template-columns:none}
-.ai-art img[src$="blog-cover.jpg"]{aspect-ratio:880/670;object-fit:cover;object-position:center 40%}
