@@ -148,3 +148,34 @@
   });
   document.querySelectorAll('[data-season-bg]').forEach(function (el) { el.style.backgroundImage = 'url(assets/' + s.file + '.jpg)'; });
 })();
+
+/* 서비스 소개 슬라이드: 7초마다 넘김, 마우스·포커스 시 멈춤 */
+(function () {
+  var root = document.getElementById('highlights');
+  if (!root) return;
+  var slides = root.querySelectorAll('.slide');
+  var dots = root.querySelectorAll('.sl-dot');
+  if (slides.length < 2) return;
+  var index = 0, timer = null, paused = false;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function show(n) {
+    index = (n + slides.length) % slides.length;
+    slides.forEach(function (s, i) {
+      var on = i === index;
+      s.classList.toggle('is-active', on);
+      if (on) s.removeAttribute('aria-hidden'); else s.setAttribute('aria-hidden', 'true');
+      s.querySelectorAll('a,button').forEach(function (el) { el.tabIndex = on ? 0 : -1; });
+    });
+    dots.forEach(function (d, i) { d.classList.toggle('is-active', i === index); d.setAttribute('aria-current', i === index ? 'true' : 'false'); });
+  }
+  function start() { stop(); if (!reduce && !paused) timer = window.setInterval(function () { show(index + 1); }, 7000); }
+  function stop() { if (timer) window.clearInterval(timer); timer = null; }
+  root.querySelector('.sl-prev').addEventListener('click', function () { show(index - 1); start(); });
+  root.querySelector('.sl-next').addEventListener('click', function () { show(index + 1); start(); });
+  dots.forEach(function (d, i) { d.addEventListener('click', function () { show(i); start(); }); });
+  root.addEventListener('mouseenter', function () { paused = true; stop(); });
+  root.addEventListener('mouseleave', function () { paused = false; start(); });
+  root.addEventListener('focusin', function () { paused = true; stop(); });
+  root.addEventListener('focusout', function () { paused = false; start(); });
+  show(0); start();
+})();
