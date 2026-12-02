@@ -126,3 +126,24 @@
     });
   });
 })();
+
+/* 계절마다 바뀌는 그림: 3~5월 봄, 6~8월 여름, 9~11월 가을, 12~2월 겨울(기본) */
+(function () {
+  var seasons = {
+    spring: { file: 'season-spring', alt: '벚꽃길 벤치에서 엄마와 두 아이가 함께 그림책을 펼쳐 보는 수채화' },
+    summer: { file: 'season-summer', alt: '여름 숲 큰 나무 그늘 아래 돗자리에서 엄마와 두 아이가 이야기를 나누는 수채화' },
+    autumn: { file: 'season-autumn', alt: '단풍 숲에서 엄마와 두 아이가 바구니에 낙엽을 주워 담는 수채화' }
+  };
+  var m = new Date().getMonth() + 1;
+  var key = m >= 3 && m <= 5 ? 'spring' : m >= 6 && m <= 8 ? 'summer' : m >= 9 && m <= 11 ? 'autumn' : '';
+  var params = new URLSearchParams(location.search);
+  if (params.get('season')) key = params.get('season') === 'winter' ? '' : params.get('season');
+  var s = seasons[key];
+  if (!s) return;
+  document.querySelectorAll('[data-season-art]').forEach(function (pic) {
+    var src = pic.querySelector('source');
+    var img = pic.querySelector('img');
+    if (src) src.srcset = 'assets/' + s.file + '.webp';
+    if (img) { img.src = 'assets/' + s.file + '.jpg'; img.alt = s.alt; }
+  });
+})();
