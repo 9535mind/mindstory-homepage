@@ -146,4 +146,5 @@
     if (src) src.srcset = 'assets/' + s.file + '.webp';
     if (img) { img.src = 'assets/' + s.file + '.jpg'; img.alt = s.alt; }
   });
+  document.querySelectorAll('[data-season-bg]').forEach(function (el) { el.style.backgroundImage = 'url(assets/' + s.file + '.jpg)'; });
 })();

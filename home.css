@@ -1,0 +1,59 @@
+@font-face{font-family:MS;src:url(assets/mindstory-sans-regular.woff);font-weight:400}
+@font-face{font-family:MS;src:url(assets/mindstory-sans-bold.woff);font-weight:700}
+:root{--wine:#642828;--wine2:#7a3232;--beige:#b8a68c;--cream:#f8f4ee;--ink:#2b2424;--muted:#6e6460;--line:#e6ddd2}
+*{box-sizing:border-box}body{margin:0;font-family:MS,'Noto Sans KR',sans-serif;color:var(--ink);background:var(--cream)}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1000px,calc(100% - 40px));margin:0 auto}
+/* 상단 작은 메뉴 */
+.topbar{position:absolute;left:0;right:0;top:0;z-index:2}
+.topbar .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 0;font-size:12px;color:#5a4a44}
+.topbar nav{display:flex;gap:14px}.topbar b{color:var(--wine)}
+/* 히어로 */
+.hero{position:relative;height:460px;overflow:hidden;background:#efe7dc}
+.hero-bg{position:absolute;inset:0;background:url(assets/story-winter-forest.jpg) center/cover;filter:blur(2px) saturate(.8);opacity:.35;transform:scale(1.05)}
+.hero-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#f8f4ee00 0%,#f8f4eecc 40%,#f8f4eecc 60%,#f8f4ee00 100%)}
+.hero .wrap{position:relative;height:100%;display:grid;grid-template-columns:400px 1fr;gap:40px;align-items:end}
+.hero-art{align-self:end;height:380px;border-radius:200px 200px 0 0;overflow:hidden;box-shadow:0 -10px 40px #64282820}
+.hero-art img{width:100%;height:100%;object-fit:cover;display:block}
+.hero-text{align-self:center;padding-top:30px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-mark{width:46px;height:46px;border-radius:12px;background:var(--wine);display:grid;place-items:center;color:#fff;font-weight:700;font-size:20px}
+.brand strong{display:block;font-size:24px;letter-spacing:.02em;color:var(--wine)}
+.brand span{display:block;font-size:10px;letter-spacing:.35em;color:#8a6f68;margin-top:2px}
+.hero h1{font-size:30px;font-weight:400;letter-spacing:-.04em;line-height:1.5;margin:30px 0 0;color:#4a3c38}
+.hero h1 b{display:block;color:var(--wine);font-weight:700}
+.hero-contact{margin-top:26px;display:flex;align-items:center;gap:14px;font-size:14px;color:#5a4a44}
+.hero-contact strong{font-size:17px;color:var(--ink)}
+.hero-contact i{width:1px;height:14px;background:#c9b9b0}
+.dot{width:28px;height:28px;border-radius:50%;background:var(--wine);color:#fff;display:grid;place-items:center;font-size:12px;font-style:normal}
+/* 아이콘 띠 */
+.band{background:var(--wine);color:#fff}
+.band ul{list-style:none;margin:0 auto;padding:26px 0;display:grid;grid-template-columns:repeat(5,1fr);text-align:center}
+.band li a{display:flex;flex-direction:column;align-items:center;gap:8px}
+.band svg{width:28px;height:28px;stroke:#fff;fill:none;stroke-width:1.6}
+.band b{font-size:14px}.band small{font-size:10px;letter-spacing:.08em;opacity:.75}
+/* 소개 */
+.intro{padding:56px 0 60px}
+.intro .wrap{display:grid;grid-template-columns:300px 1fr;gap:50px}
+.eyebrow{font-size:12px;letter-spacing:.15em;color:var(--wine);font-weight:700}
+.intro h2{font-size:28px;margin:10px 0 0;letter-spacing:.04em}.intro h2 span{font-weight:400;color:#6e6460}
+.intro .lead{margin-top:18px;font-size:14px;line-height:1.9;color:var(--muted)}
+.season{margin-top:22px;border-radius:12px;overflow:hidden}.season img{width:100%;display:block}
+.more{display:flex;justify-content:flex-end;font-size:12px;margin-bottom:10px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{width:92px;text-align:left;vertical-align:top;color:var(--wine);padding:16px 0;letter-spacing:.3em;font-size:13px}
+td{padding:16px 0;color:#4a403c;line-height:1.9;border-bottom:1px solid var(--line)}
+tr:first-child td,tr:first-child th{border-top:2px solid var(--wine)}
+th{border-bottom:1px solid var(--line)}
+td a{border-bottom:1px solid #c9b9b0}
+/* 하단 베이지 띠 */
+.foot{background:var(--beige);color:#fff}
+.foot .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:30px 0;flex-wrap:wrap}
+.foot p{margin:0;font-size:13px}.foot p b{margin-right:6px}
+.foot .btns{display:flex;gap:10px;flex-wrap:wrap}
+.foot .btns a{background:#fff;color:var(--ink);font-size:12.5px;padding:10px 16px;min-width:150px;display:flex;justify-content:space-between;gap:16px}
+.copy{text-align:center;font-size:11px;color:#9a8f88;padding:18px 0}
+@media(max-width:760px){.hero{height:auto}.hero .wrap{grid-template-columns:1fr;gap:0}.hero-text{padding:70px 0 24px;order:1}.hero-art{order:2;height:260px;width:80%;margin:0 auto}.hero h1{font-size:23px}
+.band ul{grid-template-columns:repeat(3,1fr);row-gap:22px}.intro .wrap{grid-template-columns:1fr;gap:30px}.foot .wrap{flex-direction:column;align-items:flex-start}.foot .btns{flex-direction:column;width:100%}.foot .btns a{min-width:0;width:100%}.topbar nav:first-child a{display:none}.topbar nav{white-space:nowrap}}
+.hero-contact a{display:contents}
+.skip{position:absolute;left:-9999px}
