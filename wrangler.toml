@@ -1,0 +1,10 @@
+# Cloudflare Pages 설정. 이 파일이 대시보드 설정보다 앞선다.
+name = "mindstory-homepage"
+pages_build_output_dir = "."
+compatibility_date = "2026-11-25"
+
+# 「수업 이야기」의 공개 글과 사진. 읽기만 한다. 싣고 내리는 일은 수업 기록 어플(report.mindstory.kr)에서 한다.
+[[d1_databases]]
+binding = "STORIES"
+database_name = "mindstory-stories"
+database_id = "16436833-b6c1-46bb-aa76-5dd0f4a36f4e"
