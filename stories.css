@@ -1,0 +1,44 @@
+/* 수업 이야기(/stories/). 색은 첫 화면(home.css)과 같다. 홈페이지 글꼴 파일에는 정해진 글자만 있어 여기서는 쓰지 않는다. */
+:root{--wine:#642828;--cream:#f8f4ee;--ink:#2b2424;--muted:#6e6460;--line:#e6ddd2}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;color:var(--ink);background:var(--cream);line-height:1.7;word-break:keep-all;overflow-wrap:anywhere}
+a{color:inherit}
+a:focus-visible{outline:3px solid var(--wine);outline-offset:3px}
+.skip{position:absolute;left:-9999px}.skip:focus{left:8px;top:8px;background:#fff;padding:8px 12px;z-index:3}
+.st-wrap{width:min(1000px,calc(100% - 40px));margin:0 auto}
+.st-top{background:#fff;border-bottom:1px solid var(--line)}
+.st-top .st-wrap{display:flex;justify-content:space-between;align-items:center;gap:4px 20px;flex-wrap:wrap;padding:10px 0}
+.st-brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;color:var(--wine);font-size:18px}
+.st-brand b{width:34px;height:34px;border-radius:9px;background:var(--wine);color:#fff;display:grid;place-items:center}
+.st-top nav{display:flex;gap:20px;font-size:15px}
+.st-top nav a{text-decoration:none;padding:8px 0}
+.st-top nav a:hover,.st-top [aria-current]{color:var(--wine);font-weight:700}
+.st-head{padding:48px 0 28px}
+.st-head h1{margin:0;font-size:32px;letter-spacing:-.03em;color:var(--wine)}
+.st-head p{margin:8px 0 0;color:var(--muted);font-size:16px}
+.st-list{list-style:none;margin:0;padding:0 0 56px;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:32px 26px}
+.st-list a{display:block;text-decoration:none}
+.st-list img,.st-blank{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;border-radius:10px;background:#efe7dc}
+.st-blank{display:grid;place-items:center;font-size:44px;font-weight:700;color:#c9b39f}
+.st-card{display:block;padding-top:12px}
+.st-card time,.st-post time{font-size:14px;color:var(--muted)}
+.st-card strong{display:block;font-size:18px;line-height:1.5;margin:2px 0 4px}
+.st-card>span{color:var(--muted);font-size:15px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.st-list a:hover strong{color:var(--wine);text-decoration:underline;text-underline-offset:4px}
+.st-none{padding:30px 0 90px;color:var(--muted)}
+.st-pages{display:flex;gap:12px;justify-content:center;padding-bottom:56px}
+.st-pages a,.st-back a{display:inline-block;border:1px solid var(--wine);color:var(--wine);background:#fff;text-decoration:none;font-weight:700;padding:11px 20px}
+.st-post{background:#fff;width:min(760px,100%);margin:0 auto;padding:48px 40px 56px}
+.st-post header{text-align:center;border-bottom:1px solid var(--line);padding-bottom:26px}
+.st-post h1{font-size:28px;line-height:1.45;letter-spacing:-.03em;margin:8px 0 0;text-wrap:balance}
+.st-body{text-align:center;font-size:17px;line-height:1.95;padding-top:14px}
+.st-body p{margin:1.5em 0}
+.st-body h2{font-size:21px;line-height:1.5;margin:2.4em 0 1em;color:var(--wine)}
+.st-body figure{margin:2em 0}
+.st-body img{max-width:100%;height:auto;display:block;margin:0 auto;border-radius:8px}
+.st-body blockquote{margin:2em 0;padding:18px 20px;background:var(--cream);font-weight:700}
+.st-tags{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 12px;margin:36px 0 0;padding:20px 0 0;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+.st-back{text-align:center;margin:32px 0 0}
+.st-foot{background:#efe7dc;font-size:14px;color:var(--muted);padding:26px 0}
+.st-foot p{margin:4px 0}.st-foot a{color:var(--wine);font-weight:700}
+@media(max-width:600px){.st-top nav{gap:16px;font-size:14px}.st-head{padding:32px 0 22px}.st-head h1{font-size:27px}.st-post{padding:32px 20px 44px}.st-post h1{font-size:23px}.st-body h2{font-size:19px}}

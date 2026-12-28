@@ -128,3 +128,14 @@ td a{border-bottom:1px solid #c9b9b0}
 .ai-story .slider-ctrl.wrap{display:flex!important;grid-template-columns:none}
 .art-link{display:block;cursor:pointer;transition:transform .25s}
 .art-link:hover{transform:translateY(-4px)}
+/* 수업 이야기 (실린 글이 있을 때만 보임) */
+.class-stories{padding:56px 0 10px}
+.class-stories .cs-head{display:flex;justify-content:space-between;align-items:end;gap:16px}
+.class-stories h2{font-size:28px;letter-spacing:-.04em;margin:0}
+.class-stories .cs-head a{font-size:14px;font-weight:700;color:var(--wine);white-space:nowrap}
+.class-stories ul{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.class-stories li a{display:block}
+.class-stories img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;border-radius:10px;margin-bottom:12px}
+.class-stories strong{display:block;font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:16px;line-height:1.55;word-break:keep-all}
+.class-stories li a:hover strong{color:var(--wine)}
+@media(max-width:760px){.class-stories ul{grid-template-columns:1fr}.class-stories h2{font-size:23px}}
